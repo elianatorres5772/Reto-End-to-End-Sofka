@@ -2,7 +2,7 @@ import { AfterAll, Before, BeforeAll, setDefaultTimeout } from '@cucumber/cucumb
 import { ArtifactArchiver, configure, engage } from '@serenity-js/core';
 import { ConsoleReporter } from '@serenity-js/console-reporter';
 import { SerenityBDDReporter } from '@serenity-js/serenity-bdd';
-import { Photographer, TakePhotosOfFailures } from '@serenity-js/web';
+import { Photographer, TakePhotosOfInteractions } from '@serenity-js/web';
 import { Browser, chromium } from 'playwright';
 import { Actors } from './Actors';
 import { config } from './config';
@@ -15,7 +15,7 @@ configure({
   crew: [
     ArtifactArchiver.storingArtifactsAt(process.cwd(), 'target/site/serenity'),
     ConsoleReporter.forDarkTerminals(),
-    Photographer.whoWill(TakePhotosOfFailures),
+    Photographer.whoWill(TakePhotosOfInteractions),
     SerenityBDDReporter.fromJSON({ specDirectory: 'features' }),
   ],
 });

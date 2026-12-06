@@ -49,6 +49,9 @@ DÓNDE VER EL REPORTE
 - Copia comprimida: reports/serenity-report.zip
 - En local, después de pnpm test: target/site/serenity/index.html
 
+El reporte incluye una captura de pantalla de cada interacción (clics,
+textos ingresados, navegación), visible al abrir cada paso del escenario.
+
 
 CÓMO PUBLICAR UN REPORTE NUEVO
 ------------------------------
