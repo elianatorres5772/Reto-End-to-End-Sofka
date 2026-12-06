@@ -25,6 +25,6 @@ Feature: SauceDemo purchase flow
     Then she should see the message "THANK YOU FOR YOUR ORDER"
 
     Examples:
-      | product1                | product2                 | firstName | lastName | postalCode |
-      | Sauce Labs Backpack     | Sauce Labs Bike Light    | Eliana     | Torres  | 110111     |
-      | Sauce Labs Bolt T-Shirt | Sauce Labs Fleece Jacket | Jimana     | Torres  | 050021     |
+      | product1                | product2                 | firstName  | lastName | postalCode |
+      | Sauce Labs Backpack     | Sauce Labs Bike Light    | Eliana     | Torres   | 110111     |
+      | Sauce Labs Bolt T-Shirt | Sauce Labs Fleece Jacket | Jimana     | Torres   | 050021     |
