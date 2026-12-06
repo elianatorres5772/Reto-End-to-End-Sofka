@@ -8,6 +8,6 @@ export class InventoryUI {
       ),
     ).describedAs(`add to cart button for ${productName}`);
 
-    static cartLink = () =>
-  PageElement.located(By.css('[data-test="shopping-cart-link"]')).describedAs('cart icon');
+  static cartLink = () =>
+    PageElement.located(By.css('[data-test="shopping-cart-link"]')).describedAs('cart icon');
 }

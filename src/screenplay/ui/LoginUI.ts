@@ -10,6 +10,6 @@ export class LoginUI {
   static loginButton = () =>
     PageElement.located(By.id('login-button')).describedAs('login button');
 
-  static cardVisible  = () =>
+  static cardVisible = () =>
     PageElement.located(By.css('[data-test="inventory-list"]')).describedAs('product catalog');
 }

@@ -1,10 +1,10 @@
 import { Task, Wait } from '@serenity-js/core';
 import { equals } from '@serenity-js/assertions';
 import { Click, Enter, Text } from '@serenity-js/web';
-import { Customer } from '../../models/Customer';
-import { CartUI } from '../../ui/CartUI';
-import { CheckoutOverviewUI } from '../../ui/CheckoutOverviewUI';
-import { CheckoutInformationUI } from '../../ui/CheckoutInformationUI';
+import { Customer } from '../models/Customer';
+import { CartUI } from '../ui/CartUI';
+import { CheckoutOverviewUI } from '../ui/CheckoutOverviewUI';
+import { CheckoutInformationUI } from '../ui/CheckoutInformationUI';
 
 export const Checkout = {
   withInformation: (customer: Customer) =>

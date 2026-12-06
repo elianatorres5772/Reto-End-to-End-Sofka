@@ -1,6 +1,6 @@
 import { Task, Wait } from '@serenity-js/core';
 import { Click, Enter, isVisible } from '@serenity-js/web';
-import { LoginUI } from '../../ui/LoginUI';
+import { LoginUI } from '../ui/LoginUI';
 
 export const Login = {
   withCredentials: (username: string, password: string) =>

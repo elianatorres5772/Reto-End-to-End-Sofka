@@ -13,12 +13,7 @@ module.exports = {
   },
   e2e: {
     ...common,
-    paths: ['features/e2e/**/*.feature'],
-    format: [serenity, 'progress-bar', 'html:reports/e2e-report.html'],
-  },
-  api: {
-    ...common,
-    paths: ['features/api/**/*.feature'],
-    format: [serenity, 'progress-bar', 'html:reports/api-report.html'],
+    paths: ['features/**/*.feature'],
+    format: ['@serenity-js/cucumber'],
   },
 };

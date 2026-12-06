@@ -2,18 +2,18 @@ import { DataTable, Given, Then, When } from '@cucumber/cucumber';
 import { Actor, actorInTheSpotlight, notes } from '@serenity-js/core';
 import { Ensure, equals, includes } from '@serenity-js/assertions';
 import { Text } from '@serenity-js/web';
-import { CartProducts } from '../../../src/screenplay/question/CartProducts';
-import { Product } from '../../../src/screenplay/models/Product';
-import { OpenSauceDemo } from '../../../src/screenplay/tasks/e2e/OpenSauceDemo';
-import { Login } from '../../../src/screenplay/tasks/e2e/Login';
-import { AddProducts } from '../../../src/screenplay/tasks/e2e/AddProducts';
-import { OpenCart } from '../../../src/screenplay/tasks/e2e/OpenCart';
-import { OrderSummary } from '../../../src/screenplay/question/OrderSummary';
-import { FinishPurchase } from '../../../src/screenplay/tasks/e2e/FinishPurchase';
-import { CheckoutCompleteUI } from '../../../src/screenplay/ui/CheckoutCompleteUI';
-import { Customer } from '../../../src/screenplay/models/Customer';
-import { Checkout } from '../../../src/screenplay/tasks/e2e/Checkout';
-import { OverviewProducts } from '../../../src/screenplay/question/OverviewProducts';
+import { CartProducts } from '../../src/screenplay/questions/CartProducts';
+import { Product } from '../../src/screenplay/models/Product';
+import { OpenSauceDemo } from '../../src/screenplay/tasks/OpenSauceDemo';
+import { Login } from '../../src/screenplay/tasks/Login';
+import { AddProducts } from '../../src/screenplay/tasks/AddProducts';
+import { OpenCart } from '../../src/screenplay/tasks/OpenCart';
+import { OrderSummary } from '../../src/screenplay/questions/OrderSummary';
+import { FinishPurchase } from '../../src/screenplay/tasks/FinishPurchase';
+import { CheckoutCompleteUI } from '../../src/screenplay/ui/CheckoutCompleteUI';
+import { Customer } from '../../src/screenplay/models/Customer';
+import { Checkout } from '../../src/screenplay/tasks/Checkout';
+import { OverviewProducts } from '../../src/screenplay/questions/OverviewProducts';
 
 interface PurchaseNotes {
   selectedProducts: string[];
@@ -38,13 +38,11 @@ When('{pronoun} adds the following products to the cart:', async (actor: Actor, 
   );
 });
 
-When('{pronoun} opens the cart', async (actor: Actor) =>
-  actor.attemptsTo(
-        OpenCart.open(),
-  ));
+When('{pronoun} opens the cart', async (actor: Actor) => {
+  await actor.attemptsTo(OpenCart.open());
+});
 
-
-  Then('{pronoun} should see the selected products in the cart', async (actor: Actor) => {
+Then('{pronoun} should see the selected products in the cart', async (actor: Actor) => {
   const selected = await actor.answer(notes<PurchaseNotes>().get('selectedProducts'));
   const inCart = await actor.answer(CartProducts.displayed());
 
@@ -65,7 +63,6 @@ Then('{pronoun} should see the selected products in the order overview', async (
     Ensure.that(Product.namesOf(inOverview), equals(selected)),
   );
 });
-
 
 Then('the order total should be the subtotal plus tax', async () => {
   await actorInTheSpotlight().attemptsTo(
