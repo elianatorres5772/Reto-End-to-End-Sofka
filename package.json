@@ -4,9 +4,13 @@
   "description": "",
   "private": true,
   "scripts": {
-    "test": "cucumber-js",
-    "test:e2e": "cucumber-js --profile e2e",
-    "test:e2e:headed": "cross-env HEADLESS=false cucumber-js --profile e2e",
+    "postinstall": "serenity-bdd update",
+    "clean": "rimraf target",
+    "test:execute": "rimraf target && cucumber-js",
+    "test:headed": "cross-env HEADLESS=false cucumber-js",
+    "test:report": "serenity-bdd run --features ./features",
+    "test": "failsafe test:execute test:report",
+    "report:publish": "gh-pages -d target/site/serenity --nojekyll --add",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
@@ -16,7 +20,7 @@
     "packageManager": {
       "name": "pnpm",
       "version": "12.26.0",
-      "onFail": "download"
+      "onFail": "ignore"
     }
   },
   "packageManager": "pnpm@12.26.0",
@@ -32,7 +36,10 @@
     "@types/node": "^26.6.11",
     "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
+    "gh-pages": "^6.3.0",
+    "npm-failsafe": "^1.4.0",
     "playwright": "^1.65.2",
+    "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }

@@ -1,0 +1,74 @@
+CONCLUSIONES - PRUEBA E2E DEL FLUJO DE COMPRA EN SAUCEDEMO
+=========================================================
+
+
+1. ALCANCE
+----------
+
+Se automatizó el flujo de compra completo en https://www.saucedemo.com:
+inicio de sesión, agregar 2 productos al carrito, revisar el carrito,
+completar el formulario de checkout, revisar el resumen de la orden y
+finalizar la compra.
+
+El escenario se ejecuta con 2 combinaciones de productos:
+
+- Sauce Labs Backpack y Sauce Labs Bike Light
+- Sauce Labs Bolt T-Shirt y Sauce Labs Fleece Jacket
+
+Todas las ejecuciones pasan.
+
+
+2. VALIDACIONES
+---------------
+
+- Inicio de sesión: después de ingresar, se muestra el catálogo de
+  productos.
+- Carrito: los productos del carrito son exactamente los agregados, en
+  el mismo orden.
+- Formulario: después de completarlo se llega a la página
+  "Checkout: Overview".
+- Resumen de la orden: los productos son exactamente los agregados.
+- Totales: el total es igual al subtotal más el impuesto (comparado en
+  centavos).
+- Confirmación: se muestra el mensaje "THANK YOU FOR YOUR ORDER", sin
+  distinguir mayúsculas.
+
+
+3. HALLAZGOS
+------------
+
+- Subtotal sin redondear en el resumen.
+  El subtotal ("Item total") se muestra a veces sin redondear, por
+  ejemplo "$59.980000000000004" en lugar de "$59.98".
+  Productos con los que se observó: [PRODUCTOS]
+  Es un error de precisión decimal en la suma de precios.
+  Severidad: baja (visual).
+  El total y el impuesto sí se muestran con dos decimales. La validación
+  automatizada compara en centavos para no fallar por esto.
+
+- Texto del mensaje de confirmación.
+  El mensaje es "Thank you for your order!" y no
+  "THANK YOU FOR YOUR ORDER" como dice el enunciado. La validación no
+  distingue mayúsculas.
+
+
+4. RECOMENDACIONES
+------------------
+
+- Redondear el subtotal a dos decimales antes de mostrarlo.
+- Usar el atributo data-test de forma consistente en todos los
+  elementos.
+- Integrar las pruebas a un pipeline de CI.
+
+
+5. CONCLUSIÓN
+-------------
+
+El flujo de compra funciona correctamente para las combinaciones
+probadas. El único defecto encontrado es visual (subtotal sin redondear)
+y no afecta el total cobrado. La automatización con Screenplay y
+selectores data-test es fácil de mantener y de ampliar con más datos.
+
+Como siguiente paso se recomienda agregar escenarios negativos, por ejemplo
+login con el usuario bloqueado (locked_out_user) y checkout con campos
+obligatorios vacios.

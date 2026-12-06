@@ -26,5 +26,5 @@ Feature: SauceDemo purchase flow
 
     Examples:
       | product1                | product2                 | firstName | lastName | postalCode |
-      | Sauce Labs Backpack     | Sauce Labs Bike Light    | Laura     | Gomez    | 110111     |
-      | Sauce Labs Bolt T-Shirt | Sauce Labs Fleece Jacket | Laura     | Ruiz     | 050021     |
+      | Sauce Labs Backpack     | Sauce Labs Bike Light    | Eliana     | Torres  | 110111     |
+      | Sauce Labs Bolt T-Shirt | Sauce Labs Fleece Jacket | Jimana     | Torres  | 050021     |

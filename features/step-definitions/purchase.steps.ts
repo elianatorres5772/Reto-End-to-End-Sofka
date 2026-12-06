@@ -3,7 +3,6 @@ import { Actor, actorInTheSpotlight, notes } from '@serenity-js/core';
 import { Ensure, equals, includes } from '@serenity-js/assertions';
 import { Text } from '@serenity-js/web';
 import { CartProducts } from '../../src/screenplay/questions/CartProducts';
-import { Product } from '../../src/screenplay/models/Product';
 import { OpenSauceDemo } from '../../src/screenplay/tasks/OpenSauceDemo';
 import { Login } from '../../src/screenplay/tasks/Login';
 import { AddProducts } from '../../src/screenplay/tasks/AddProducts';
@@ -47,7 +46,7 @@ Then('{pronoun} should see the selected products in the cart', async (actor: Act
   const inCart = await actor.answer(CartProducts.displayed());
 
   await actor.attemptsTo(
-    Ensure.that(Product.namesOf(inCart), equals(selected)),
+    Ensure.that(inCart, equals(selected)),
   );
 });
 
@@ -60,7 +59,7 @@ Then('{pronoun} should see the selected products in the order overview', async (
   const inOverview = await actor.answer(OverviewProducts.displayed());
 
   await actor.attemptsTo(
-    Ensure.that(Product.namesOf(inOverview), equals(selected)),
+    Ensure.that(inOverview, equals(selected)),
   );
 });
 
