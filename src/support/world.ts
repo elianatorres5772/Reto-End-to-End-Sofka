@@ -7,7 +7,7 @@ import {
   setWorldConstructor,
   World,
 } from '@cucumber/cucumber';
-import { Actor, actorCalled, Cast, engage } from '@serenity-js/core';
+import { Actor, actorCalled, Cast, engage, TakeNotes } from '@serenity-js/core';
 import { BrowseTheWebWithPlaywright } from '@serenity-js/playwright';
 import { Browser, chromium } from 'playwright';
 import { config } from './config';
@@ -23,6 +23,7 @@ class Actors implements Cast {
         defaultNavigationTimeout: config.timeout,
         defaultTimeout: config.timeout,
       }),
+      TakeNotes.usingAnEmptyNotepad(),
     );
   }
 }

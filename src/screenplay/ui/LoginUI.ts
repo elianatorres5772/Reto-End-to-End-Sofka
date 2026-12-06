@@ -11,5 +11,5 @@ export class LoginUI {
     PageElement.located(By.id('login-button')).describedAs('login button');
 
   static cardVisible  = () =>
-    PageElement.located(By.xpath('//button[@id="add-to-cart-sauce-labs-backpack"]')).describedAs('add to cart button');
+    PageElement.located(By.css('[data-test="inventory-list"]')).describedAs('product catalog');
 }
