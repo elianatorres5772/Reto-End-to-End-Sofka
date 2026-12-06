@@ -59,6 +59,9 @@ Todas las ejecuciones pasan.
 - Redondear el subtotal a dos decimales antes de mostrarlo.
 - Usar el atributo data-test de forma consistente en todos los
   elementos.
+-Como siguiente paso se recomienda agregar escenarios negativos, por ejemplo
+ login con el usuario bloqueado (locked_out_user) y checkout con campos
+ obligatorios vacios.
 - Integrar las pruebas a un pipeline de CI.
 
 
@@ -70,6 +73,3 @@ probadas. El único defecto encontrado es visual (subtotal sin redondear)
 y no afecta el total cobrado. La automatización con Screenplay y
 selectores data-test es fácil de mantener y de ampliar con más datos.
 
-Como siguiente paso se recomienda agregar escenarios negativos, por ejemplo
-login con el usuario bloqueado (locked_out_user) y checkout con campos
-obligatorios vacios.
