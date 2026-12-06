@@ -40,7 +40,8 @@ Todas las ejecuciones pasan.
 - Subtotal sin redondear en el resumen.
   El subtotal ("Item total") se muestra a veces sin redondear, por
   ejemplo "$59.980000000000004" en lugar de "$59.98".
-  Productos con los que se observó: [PRODUCTOS]
+  Se observó durante las pruebas exploratorias; depende de la
+  combinación de productos en el carrito.
   Es un error de precisión decimal en la suma de precios.
   Severidad: baja (visual).
   El total y el impuesto sí se muestran con dos decimales. La validación
