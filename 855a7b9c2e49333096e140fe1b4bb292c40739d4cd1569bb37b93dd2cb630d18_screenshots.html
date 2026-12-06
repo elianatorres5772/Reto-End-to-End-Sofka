@@ -1,0 +1,533 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3  // Shows 3 main bullets + 2 smaller ones on sides
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="29b5647e0940082898beb6d17f662d136d120e266a5786a8eb0f088cadc97cd7.html">Purchase</a></span>
+                > <span class="truncate-60"><a
+                    href="855a7b9c2e49333096e140fe1b4bb292c40739d4cd1569bb37b93dd2cb630d18.html">Successful purchase of &lt;product1&gt; and &lt;product2&gt; </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 06-12-2026 21:39</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Saucedemo Purchase Flow </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                As a registered SauceDemo user<br />
+I want to buy products from the catalog<br />
+So that I receive my order confirmation
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="41f5205d6d58c0b87620866aba63cb6e3d1be42b6c5018f18cc7c680fcccb866.html">E2e
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="c7fc079cc8ca93369f744cb506d46957d0b0b12581f8833f8520f4134dadf177.html">Saucedemo Purchase Flow
+                                        (feature)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="6c5512236937b92cd7a296b24edb966c2bd94be46b8910f8b129a42d6150eb25.html">1 To 10 Seconds
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Successful purchase of <product1> and <product2>
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+    <div class="story-title">
+        <h3>Scenario:</h3>
+        <div class="scenario">When she adds the following products to the cart:<br><table class='embedded'><tbody><tr><td>product</td></tr><tr><td>&lt;product1&gt;</td></tr><tr><td>&lt;product2&gt;</td></tr></tbody></table><br>And she opens the cart<br>Then she should see the selected products in the cart<br>When she checks out with the following information:<br><table class='embedded'><thead><th>firstName</th><th>&lt;firstName&gt;</th></thead><tbody><tr><td>lastName</td><td>&lt;lastName&gt;</td></tr><tr><td>postalCode</td><td>&lt;postalCode&gt;</td></tr></tbody></table><br>Then she should see the selected products in the order overview<br>And the order total should be the subtotal plus tax<br>When she finishes the purchase<br>Then she should see the message "THANK YOU FOR YOUR ORDER"</div>
+    </div>
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-navigates-to-https-www.sauc-3855126822.png" title=" Successful purchase of Sauce Labs Backpack and Sauce Labs Bike Light #1 - product1: Sauce Labs Backpack, product2: Sauce Labs Bike Light, firstName: Eliana, lastName: Torres, postalCode: 110111" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-navigates-to-https-www.sauc-3855126822.png" title=" Given Laura opens SauceDemo" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-navigates-to-https-www.sauc-3855126822.png" title=" Laura opens the SauceDemo home page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-navigates-to-https-www.sauc-3855126822.png" title=" Laura navigates to &amp;amp;quot;https://www.saucedemo.com&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-standard-user-into-us-c5adf1d715.png" title=" And she logs in with username &amp;amp;quot;standard_user&amp;amp;quot; and password &amp;amp;quot;secret_sauce&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-standard-user-into-us-c5adf1d715.png" title=" Laura logs in as standard_user" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-standard-user-into-us-c5adf1d715.png" title=" Laura enters &amp;amp;quot;standard_user&amp;amp;quot; into user field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-secret-sauce-into-pas-ffeb1900da.png" title=" Laura enters &amp;amp;quot;secret_sauce&amp;amp;quot; into password field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-login-button-21be276f86.png" title=" Laura clicks on login button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-product-catalog-do-1a3f8cd91d.png" title=" Laura waits until product catalog does become visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-takes-notes-selectedproduct-1a3f8cd91d.png" title=" When she adds the following products to the cart:
+| product               |
+| Sauce Labs Backpack   |
+| Sauce Labs Bike Light |" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-takes-notes-selectedproduct-1a3f8cd91d.png" title=" Laura takes notes:
+- selectedProducts: [ &amp;amp;quot;Sauce Labs Backpack&amp;amp;quot;, &amp;amp;quot;Sauce Labs Bike Light&amp;amp;quot; ]" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-add-to-cart-button-f-25815c50a8.png" title=" Laura adds Sauce Labs Backpack and Sauce Labs Bike Light to the cart" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-add-to-cart-button-f-25815c50a8.png" title=" Laura clicks on add to cart button for Sauce Labs Backpack" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-add-to-cart-button-f-214da7eef5.png" title=" Laura clicks on add to cart button for Sauce Labs Bike Light" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-cart-icon-214da7eef5.png" title=" And she opens the cart" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-cart-icon-214da7eef5.png" title=" Laura opens the cart" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-cart-icon-214da7eef5.png" title=" Laura clicks on cart icon" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-the-text-of-cart-t-4a60936f7d.png" title=" Laura waits until the text of cart title does equal &amp;amp;quot;Your Cart&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-cart-list-does-bec-4a60936f7d.png" title=" Laura waits until cart list does become visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-sauce-labs-bac-4a60936f7d.png" title=" Then she should see the selected products in the cart" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-sauce-labs-bac-4a60936f7d.png" title=" Laura ensures that [ &amp;amp;quot;Sauce Labs Backpack&amp;amp;quot;, &amp;amp;quot;Sauce Labs Bike Light&amp;amp;quot; ] does equal [ &amp;amp;quot;Sauce Labs Backpack&amp;amp;quot;, &amp;amp;quot;Sauce Labs Bike Light&amp;amp;quot; ]" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-checkout-button-4a60936f7d.png" title=" When she checks out with the following information:
+| firstName  | Eliana |
+| lastName   | Torres |
+| postalCode | 110111 |" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-checkout-button-4a60936f7d.png" title=" Laura checks out as Eliana Torres" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-checkout-button-4a60936f7d.png" title=" Laura clicks on checkout button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-eliana-into-first-nam-021525b0a4.png" title=" Laura enters &amp;amp;quot;Eliana&amp;amp;quot; into first name field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-torres-into-last-name-c19380d027.png" title=" Laura enters &amp;amp;quot;Torres&amp;amp;quot; into last name field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-110111-into-postal-co-b220e289d6.png" title=" Laura enters &amp;amp;quot;110111&amp;amp;quot; into postal code field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-continue-button-18d912f835.png" title=" Laura clicks on continue button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-the-text-of-checko-18d912f835.png" title=" Laura waits until the text of checkout overview title does equal &amp;amp;quot;Checkout: Overview&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-sauce-labs-bac-18d912f835.png" title=" Then she should see the selected products in the order overview" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-sauce-labs-bac-18d912f835.png" title=" Laura ensures that [ &amp;amp;quot;Sauce Labs Backpack&amp;amp;quot;, &amp;amp;quot;Sauce Labs Bike Light&amp;amp;quot; ] does equal [ &amp;amp;quot;Sauce Labs Backpack&amp;amp;quot;, &amp;amp;quot;Sauce Labs Bike Light&amp;amp;quot; ]" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-order-total-in-ce-18d912f835.png" title=" And the order total should be the subtotal plus tax" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-order-total-in-ce-18d912f835.png" title=" Laura ensures that order total in cents does equal subtotal plus tax in cents" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-finish-button-f4a5dc6ab2.png" title=" When she finishes the purchase" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-finish-button-f4a5dc6ab2.png" title=" Laura finishes the purchase" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-finish-button-f4a5dc6ab2.png" title=" Laura clicks on finish button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-confirmation-messa-0803dab513.png" title=" Laura waits until confirmation message does become visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-the-text-of-con-0803dab513.png" title=" Then she should see the message &amp;amp;quot;THANK YOU FOR YOUR ORDER&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-the-text-of-con-0803dab513.png" title=" Laura ensures that &amp;amp;lt;&amp;amp;lt;the text of confirmation message&amp;amp;gt;&amp;amp;gt;.toUpperCase() does include &amp;amp;quot;THANK YOU FOR YOUR ORDER&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-navigates-to-https-www.sauc-3855126822.png" title=" Successful purchase of Sauce Labs Bolt T-Shirt and Sauce Labs Fleece Jacket #2 - product1: Sauce Labs Bolt T-Shirt, product2: Sauce Labs Fleece Jacket, firstName: Jimana, lastName: Torres, postalCode: 050021" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-navigates-to-https-www.sauc-3855126822.png" title=" Given Laura opens SauceDemo" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-navigates-to-https-www.sauc-3855126822.png" title=" Laura opens the SauceDemo home page" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-navigates-to-https-www.sauc-3855126822.png" title=" Laura navigates to &amp;amp;quot;https://www.saucedemo.com&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-standard-user-into-us-c5adf1d715.png" title=" And she logs in with username &amp;amp;quot;standard_user&amp;amp;quot; and password &amp;amp;quot;secret_sauce&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-standard-user-into-us-c5adf1d715.png" title=" Laura logs in as standard_user" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-standard-user-into-us-c5adf1d715.png" title=" Laura enters &amp;amp;quot;standard_user&amp;amp;quot; into user field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-secret-sauce-into-pas-ffeb1900da.png" title=" Laura enters &amp;amp;quot;secret_sauce&amp;amp;quot; into password field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-login-button-e7d6e1da41.png" title=" Laura clicks on login button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-product-catalog-do-264e2774cc.png" title=" Laura waits until product catalog does become visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-takes-notes-selectedproduct-264e2774cc.png" title=" When she adds the following products to the cart:
+| product                  |
+| Sauce Labs Bolt T-Shirt  |
+| Sauce Labs Fleece Jacket |" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-takes-notes-selectedproduct-264e2774cc.png" title=" Laura takes notes:
+- selectedProducts: [ &amp;amp;quot;Sauce Labs Bolt T-Shirt&amp;amp;quot;, &amp;amp;quot;Sauce Labs Fleece Jacket&amp;amp;quot; ]" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-add-to-cart-button-f-bf41414fda.png" title=" Laura adds Sauce Labs Bolt T-Shirt and Sauce Labs Fleece Jacket to the cart" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-add-to-cart-button-f-bf41414fda.png" title=" Laura clicks on add to cart button for Sauce Labs Bolt T-Shirt" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-add-to-cart-button-f-9526028ab1.png" title=" Laura clicks on add to cart button for Sauce Labs Fleece Jacket" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-cart-icon-9526028ab1.png" title=" And she opens the cart" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-cart-icon-9526028ab1.png" title=" Laura opens the cart" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-cart-icon-9526028ab1.png" title=" Laura clicks on cart icon" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-the-text-of-cart-t-bc049fa6d3.png" title=" Laura waits until the text of cart title does equal &amp;amp;quot;Your Cart&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-cart-list-does-bec-bc049fa6d3.png" title=" Laura waits until cart list does become visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-sauce-labs-bol-bc049fa6d3.png" title=" Then she should see the selected products in the cart" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-sauce-labs-bol-bc049fa6d3.png" title=" Laura ensures that [ &amp;amp;quot;Sauce Labs Bolt T-Shirt&amp;amp;quot;, &amp;amp;quot;Sauce Labs Fleece Jacket&amp;amp;quot; ] does equal [ &amp;amp;quot;Sauce Labs Bolt T-Shirt&amp;amp;quot;, &amp;amp;quot;Sauce Labs Fleece Jacket&amp;amp;quot; ]" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-checkout-button-bc049fa6d3.png" title=" When she checks out with the following information:
+| firstName  | Jimana |
+| lastName   | Torres |
+| postalCode | 050021 |" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-checkout-button-bc049fa6d3.png" title=" Laura checks out as Jimana Torres" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-checkout-button-bc049fa6d3.png" title=" Laura clicks on checkout button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-jimana-into-first-nam-47b03d12db.png" title=" Laura enters &amp;amp;quot;Jimana&amp;amp;quot; into first name field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-torres-into-last-name-60e8415c57.png" title=" Laura enters &amp;amp;quot;Torres&amp;amp;quot; into last name field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-enters-050021-into-postal-co-d30fefcaeb.png" title=" Laura enters &amp;amp;quot;050021&amp;amp;quot; into postal code field" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-continue-button-d30fefcaeb.png" title=" Laura clicks on continue button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-the-text-of-checko-c410fb9eae.png" title=" Laura waits until the text of checkout overview title does equal &amp;amp;quot;Checkout: Overview&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-sauce-labs-bol-c410fb9eae.png" title=" Then she should see the selected products in the order overview" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-sauce-labs-bol-c410fb9eae.png" title=" Laura ensures that [ &amp;amp;quot;Sauce Labs Bolt T-Shirt&amp;amp;quot;, &amp;amp;quot;Sauce Labs Fleece Jacket&amp;amp;quot; ] does equal [ &amp;amp;quot;Sauce Labs Bolt T-Shirt&amp;amp;quot;, &amp;amp;quot;Sauce Labs Fleece Jacket&amp;amp;quot; ]" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-order-total-in-ce-c410fb9eae.png" title=" And the order total should be the subtotal plus tax" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-order-total-in-ce-c410fb9eae.png" title=" Laura ensures that order total in cents does equal subtotal plus tax in cents" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-finish-button-6de37592dd.png" title=" When she finishes the purchase" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-finish-button-6de37592dd.png" title=" Laura finishes the purchase" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-clicks-on-finish-button-6de37592dd.png" title=" Laura clicks on finish button" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-waits-until-confirmation-messa-0803dab513.png" title=" Laura waits until confirmation message does become visible" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-the-text-of-con-0803dab513.png" title=" Then she should see the message &amp;amp;quot;THANK YOU FOR YOUR ORDER&amp;amp;quot;" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="photo-win32-chromium-159.0.8154.6-laura-ensures-that-the-text-of-con-0803dab513.png" title=" Laura ensures that &amp;lt;&amp;lt;the text of confirmation message&amp;gt;&amp;gt;.toUpperCase() does include &amp;quot;THANK YOU FOR YOUR ORDER&amp;quot;: &lt;span class=&#39;success-color&#39;&gt;SUCCESS&lt;/span&gt;" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 5.3.11</span>
+</div>
+</body>
+</html>
