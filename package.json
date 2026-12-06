@@ -1,0 +1,24 @@
+{
+  "name": "Reto End to End Sofka",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "test": "cucumber-js",
+  "test:e2e": "cucumber-js --profile e2e",
+  "test:api": "cucumber-js --profile api",
+  "test:e2e:headed": "cross-env HEADLESS=false cucumber-js --profile e2e"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "type": "module"
+}
