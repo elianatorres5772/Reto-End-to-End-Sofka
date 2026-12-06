@@ -1,13 +1,14 @@
 {
-  "name": "Reto End to End Sofka",
+  "name": "reto-end-to-end-sofka",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "private": true,
   "scripts": {
-  "test": "cucumber-js",
-  "test:e2e": "cucumber-js --profile e2e",
-  "test:api": "cucumber-js --profile api",
-  "test:e2e:headed": "cross-env HEADLESS=false cucumber-js --profile e2e"
+    "test": "cucumber-js",
+    "test:e2e": "cucumber-js --profile e2e",
+    "test:api": "cucumber-js --profile api",
+    "test:e2e:headed": "cross-env HEADLESS=false cucumber-js --profile e2e",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
@@ -20,5 +21,18 @@
     }
   },
   "packageManager": "pnpm@12.26.0",
-  "type": "module"
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@serenity-js/assertions": "^3.49.1",
+    "@serenity-js/core": "^3.49.1",
+    "@serenity-js/cucumber": "^3.49.1",
+    "@serenity-js/playwright": "^3.49.1",
+    "@serenity-js/web": "^3.49.1",
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "playwright": "^1.65.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
 }
